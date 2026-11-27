@@ -1,0 +1,158 @@
+{
+ "mapa": "enoch",
+ "nome": "Livonia",
+ "tamanho_mundo_m": 12800.0,
+ "tile_px": 256,
+ "formato": "webp",
+ "url": "{estilo}/{z}/{x}/{y}.webp",
+ "orientacao": "norte para cima; x = coluna oeste->leste, y = linha norte->sul; px = x_mundo / m_por_px, py = (tamanho_mundo_m - z_mundo) / m_por_px",
+ "nivel_min": 0,
+ "nivel_max": 7,
+ "niveis": [
+  {
+   "z": 0,
+   "m_por_px": 50.0,
+   "tiles_por_lado": 1,
+   "px_por_lado": 256,
+   "bytes": {
+    "claro": 19050,
+    "escuro": 14396
+   },
+   "tiles": {
+    "claro": 1,
+    "escuro": 1
+   },
+   "tempo_cpu_s": 2.8
+  },
+  {
+   "z": 1,
+   "m_por_px": 25.0,
+   "tiles_por_lado": 2,
+   "px_por_lado": 512,
+   "bytes": {
+    "claro": 59584,
+    "escuro": 51724
+   },
+   "tiles": {
+    "claro": 4,
+    "escuro": 4
+   },
+   "tempo_cpu_s": 4.3
+  },
+  {
+   "z": 2,
+   "m_por_px": 12.5,
+   "tiles_por_lado": 4,
+   "px_por_lado": 1024,
+   "bytes": {
+    "claro": 182950,
+    "escuro": 137600
+   },
+   "tiles": {
+    "claro": 16,
+    "escuro": 16
+   },
+   "tempo_cpu_s": 10.2
+  },
+  {
+   "z": 3,
+   "m_por_px": 6.25,
+   "tiles_por_lado": 8,
+   "px_por_lado": 2048,
+   "bytes": {
+    "claro": 681568,
+    "escuro": 448698
+   },
+   "tiles": {
+    "claro": 64,
+    "escuro": 64
+   },
+   "tempo_cpu_s": 34.2
+  },
+  {
+   "z": 4,
+   "m_por_px": 3.125,
+   "tiles_por_lado": 16,
+   "px_por_lado": 4096,
+   "bytes": {
+    "claro": 2073770,
+    "escuro": 1445512
+   },
+   "tiles": {
+    "claro": 256,
+    "escuro": 256
+   },
+   "tempo_cpu_s": 147.7
+  },
+  {
+   "z": 5,
+   "m_por_px": 1.5625,
+   "tiles_por_lado": 32,
+   "px_por_lado": 8192,
+   "bytes": {
+    "claro": 9303408,
+    "escuro": 4924072
+   },
+   "tiles": {
+    "claro": 1024,
+    "escuro": 1024
+   },
+   "tempo_cpu_s": 593.5
+  },
+  {
+   "z": 6,
+   "m_por_px": 0.78125,
+   "tiles_por_lado": 64,
+   "px_por_lado": 16384,
+   "bytes": {
+    "claro": 31343068,
+    "escuro": 14111150
+   },
+   "tiles": {
+    "claro": 4096,
+    "escuro": 4096
+   },
+   "tempo_cpu_s": 2208.4
+  },
+  {
+   "z": 7,
+   "m_por_px": 0.390625,
+   "tiles_por_lado": 128,
+   "px_por_lado": 32768,
+   "bytes": {
+    "claro": 71322206,
+    "escuro": 36225856
+   },
+   "tiles": {
+    "claro": 16384,
+    "escuro": 16384
+   },
+   "tempo_cpu_s": 12489.7
+  }
+ ],
+ "estilos": [
+  "claro",
+  "escuro"
+ ],
+ "imagem_inteira": {
+  "nivel": 4,
+  "px": 4096,
+  "m_por_px": 3.125,
+  "arquivos": {
+   "claro": "mapa_claro_4096.webp",
+   "escuro": "mapa_escuro_4096.webp"
+  }
+ },
+ "elevacao_m": [
+  145.45791625976562,
+  614.2661743164062
+ ],
+ "origem": {
+  "jogo_versao": "1.30.164.289",
+  "pbo": "worlds_enoch.pbo",
+  "pbo_data": "2026-11-18",
+  "wrp": "dz\\worlds\\enoch\\world\\enoch.wrp",
+  "wrp_versao": 32
+ },
+ "gerado_em": "2026-11-27T17:24:02"
+}
