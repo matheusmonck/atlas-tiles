@@ -1,0 +1,158 @@
+{
+ "mapa": "sakhal",
+ "nome": "Sakhal",
+ "tamanho_mundo_m": 15360.0,
+ "tile_px": 256,
+ "formato": "webp",
+ "url": "{estilo}/{z}/{x}/{y}.webp",
+ "orientacao": "norte para cima; x = coluna oeste->leste, y = linha norte->sul; px = x_mundo / m_por_px, py = (tamanho_mundo_m - z_mundo) / m_por_px",
+ "nivel_min": 0,
+ "nivel_max": 7,
+ "niveis": [
+  {
+   "z": 0,
+   "m_por_px": 60.0,
+   "tiles_por_lado": 1,
+   "px_por_lado": 256,
+   "bytes": {
+    "claro": 11200,
+    "escuro": 8810
+   },
+   "tiles": {
+    "claro": 1,
+    "escuro": 1
+   },
+   "tempo_cpu_s": 5.9
+  },
+  {
+   "z": 1,
+   "m_por_px": 30.0,
+   "tiles_por_lado": 2,
+   "px_por_lado": 512,
+   "bytes": {
+    "claro": 34330,
+    "escuro": 26190
+   },
+   "tiles": {
+    "claro": 4,
+    "escuro": 4
+   },
+   "tempo_cpu_s": 8.6
+  },
+  {
+   "z": 2,
+   "m_por_px": 15.0,
+   "tiles_por_lado": 4,
+   "px_por_lado": 1024,
+   "bytes": {
+    "claro": 105188,
+    "escuro": 73134
+   },
+   "tiles": {
+    "claro": 16,
+    "escuro": 16
+   },
+   "tempo_cpu_s": 18.2
+  },
+  {
+   "z": 3,
+   "m_por_px": 7.5,
+   "tiles_por_lado": 8,
+   "px_por_lado": 2048,
+   "bytes": {
+    "claro": 385192,
+    "escuro": 267376
+   },
+   "tiles": {
+    "claro": 64,
+    "escuro": 64
+   },
+   "tempo_cpu_s": 76.1
+  },
+  {
+   "z": 4,
+   "m_por_px": 3.75,
+   "tiles_por_lado": 16,
+   "px_por_lado": 4096,
+   "bytes": {
+    "claro": 1134736,
+    "escuro": 840312
+   },
+   "tiles": {
+    "claro": 256,
+    "escuro": 256
+   },
+   "tempo_cpu_s": 273.6
+  },
+  {
+   "z": 5,
+   "m_por_px": 1.875,
+   "tiles_por_lado": 32,
+   "px_por_lado": 8192,
+   "bytes": {
+    "claro": 5233098,
+    "escuro": 3085984
+   },
+   "tiles": {
+    "claro": 1024,
+    "escuro": 1024
+   },
+   "tempo_cpu_s": 820.0
+  },
+  {
+   "z": 6,
+   "m_por_px": 0.9375,
+   "tiles_por_lado": 64,
+   "px_por_lado": 16384,
+   "bytes": {
+    "claro": 16222780,
+    "escuro": 8700234
+   },
+   "tiles": {
+    "claro": 4096,
+    "escuro": 4096
+   },
+   "tempo_cpu_s": 3085.2
+  },
+  {
+   "z": 7,
+   "m_por_px": 0.46875,
+   "tiles_por_lado": 128,
+   "px_por_lado": 32768,
+   "bytes": {
+    "claro": 39794806,
+    "escuro": 22678330
+   },
+   "tiles": {
+    "claro": 16384,
+    "escuro": 16384
+   },
+   "tempo_cpu_s": 6515.2
+  }
+ ],
+ "estilos": [
+  "claro",
+  "escuro"
+ ],
+ "imagem_inteira": {
+  "nivel": 4,
+  "px": 4096,
+  "m_por_px": 3.75,
+  "arquivos": {
+   "claro": "mapa_claro_4096.webp",
+   "escuro": "mapa_escuro_4096.webp"
+  }
+ },
+ "elevacao_m": [
+  -94.5553207397461,
+  556.5479125976562
+ ],
+ "origem": {
+  "jogo_versao": "1.30.164.289",
+  "pbo": "worlds_sakhal.ebo",
+  "pbo_data": null,
+  "wrp": "exportação do servidor dedicado (worlds_sakhal.ebo)",
+  "wrp_versao": null
+ },
+ "gerado_em": "2026-11-27T19:50:18"
+}
