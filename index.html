@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+  html, body { margin: 0; height: 100%; background: #1c1f1a; font-family: system-ui, sans-serif; }
+  #map { position: absolute; inset: 0; background: #1c1f1a; }
+  .bar { position: absolute; z-index: 1000; top: 12px; left: 56px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .bar button { border: 1px solid #555; background: #262a22; color: #e8e4d8; padding: 6px 12px; cursor: pointer; font-weight: 600; }
+  .bar button.on { background: #d9a441; color: #1c1f1a; border-color: #d9a441; }
+  .coords { position: absolute; z-index: 1000; bottom: 12px; left: 12px; background: #262a22cc; color: #e8e4d8; padding: 4px 8px; font: 13px monospace; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div class="bar">
+  <button data-map="chernarusplus">Chernarus</button>
+  <button data-map="enoch">Livonia</button>
+  <span style="width:12px"></span>
+  <button data-style="escuro">Escuro</button>
+  <button data-style="claro">Claro</button>
+</div>
+<div class="coords" id="coords">mova o mouse</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+  // Mundo quadrado de `size` metros; a pirâmide tem 256 px no nível 0. CRS.Simple: 1 unidade = 1 px no nível 0.
+  const SIZE = { chernarusplus: 15360, enoch: 12800 };
+  const params = new URLSearchParams(location.search);
+  let mapId = params.get('mapa') in SIZE ? params.get('mapa') : 'chernarusplus';
+  let style = params.get('estilo') === 'claro' ? 'claro' : 'escuro';
+  const map = L.map('map', { crs: L.CRS.Simple, minZoom: 0, maxZoom: 9, zoomSnap: 0.5 });
+  let layer = null;
+
+  function show() {
+    if (layer) map.removeLayer(layer);
+    const bounds = [[-256, 0], [0, 256]];
+    layer = L.tileLayer(`${mapId}/${style}/{z}/{x}/{y}.webp`, {
+      tileSize: 256, minZoom: 0, maxNativeZoom: 7, maxZoom: 9, noWrap: true, bounds,
+    }).addTo(map);
+    map.setMaxBounds([[-320, -64], [64, 320]]);
+    if (!map._loaded) map.fitBounds(bounds);
+    document.querySelectorAll('[data-map]').forEach((b) => b.classList.toggle('on', b.dataset.map === mapId));
+    document.querySelectorAll('[data-style]').forEach((b) => b.classList.toggle('on', b.dataset.style === style));
+    document.body.style.background = style === 'claro' ? '#efe9da' : '#1c1f1a';
+  }
+  document.querySelectorAll('[data-map]').forEach((b) => b.onclick = () => { mapId = b.dataset.map; map.fitBounds([[-256, 0], [0, 256]]); show(); });
+  document.querySelectorAll('[data-style]').forEach((b) => b.onclick = () => { style = b.dataset.style; show(); });
+  map.on('mousemove', (e) => {
+    const m = SIZE[mapId] / 256;
+    const x = e.latlng.lng * m, z = (256 + e.latlng.lat) * m;
+    document.getElementById('coords').textContent = `X ${x.toFixed(0)}  ·  Z ${z.toFixed(0)}`;
+  });
+  show();
+</script>
+</body>
+</html>
