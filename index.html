@@ -20,6 +20,7 @@
   <button data-map="chernarusplus">Chernarus</button>
   <button data-map="enoch">Livonia</button>
   <button data-map="sakhal">Sakhal</button>
+  <button data-map="nasdara">Nasdara</button>
   <span style="width:12px"></span>
   <button data-style="escuro">Escuro</button>
   <button data-style="claro">Claro</button>
@@ -28,7 +29,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
   // Mundo quadrado de `size` metros; a pirâmide tem 256 px no nível 0. CRS.Simple: 1 unidade = 1 px no nível 0.
-  const SIZE = { chernarusplus: 15360, enoch: 12800, sakhal: 15360 };
+  const SIZE = { chernarusplus: 15360, enoch: 12800, sakhal: 15360, nasdara: 16384 };
   const params = new URLSearchParams(location.search);
   let mapId = params.get('mapa') in SIZE ? params.get('mapa') : 'chernarusplus';
   let style = params.get('estilo') === 'claro' ? 'claro' : 'escuro';
