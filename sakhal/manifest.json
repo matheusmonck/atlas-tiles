@@ -15,14 +15,14 @@
    "tiles_por_lado": 1,
    "px_por_lado": 256,
    "bytes": {
-    "claro": 11200,
-    "escuro": 8810
+    "claro": 16936,
+    "escuro": 12446
    },
    "tiles": {
     "claro": 1,
     "escuro": 1
    },
-   "tempo_cpu_s": 5.9
+   "tempo_cpu_s": 8.7
   },
   {
    "z": 1,
@@ -30,14 +30,14 @@
    "tiles_por_lado": 2,
    "px_por_lado": 512,
    "bytes": {
-    "claro": 34330,
-    "escuro": 26190
+    "claro": 53782,
+    "escuro": 38626
    },
    "tiles": {
     "claro": 4,
     "escuro": 4
    },
-   "tempo_cpu_s": 8.6
+   "tempo_cpu_s": 9.1
   },
   {
    "z": 2,
@@ -45,14 +45,14 @@
    "tiles_por_lado": 4,
    "px_por_lado": 1024,
    "bytes": {
-    "claro": 105188,
-    "escuro": 73134
+    "claro": 159000,
+    "escuro": 105116
    },
    "tiles": {
     "claro": 16,
     "escuro": 16
    },
-   "tempo_cpu_s": 18.2
+   "tempo_cpu_s": 17.1
   },
   {
    "z": 3,
@@ -60,14 +60,14 @@
    "tiles_por_lado": 8,
    "px_por_lado": 2048,
    "bytes": {
-    "claro": 385192,
-    "escuro": 267376
+    "claro": 512522,
+    "escuro": 360818
    },
    "tiles": {
     "claro": 64,
     "escuro": 64
    },
-   "tempo_cpu_s": 76.1
+   "tempo_cpu_s": 64.2
   },
   {
    "z": 4,
@@ -75,14 +75,14 @@
    "tiles_por_lado": 16,
    "px_por_lado": 4096,
    "bytes": {
-    "claro": 1134736,
-    "escuro": 840312
+    "claro": 1405518,
+    "escuro": 1062326
    },
    "tiles": {
     "claro": 256,
     "escuro": 256
    },
-   "tempo_cpu_s": 273.6
+   "tempo_cpu_s": 214.8
   },
   {
    "z": 5,
@@ -90,14 +90,14 @@
    "tiles_por_lado": 32,
    "px_por_lado": 8192,
    "bytes": {
-    "claro": 5233098,
-    "escuro": 3085984
+    "claro": 5560068,
+    "escuro": 3472864
    },
    "tiles": {
     "claro": 1024,
     "escuro": 1024
    },
-   "tempo_cpu_s": 820.0
+   "tempo_cpu_s": 729.7
   },
   {
    "z": 6,
@@ -105,14 +105,14 @@
    "tiles_por_lado": 64,
    "px_por_lado": 16384,
    "bytes": {
-    "claro": 16222780,
-    "escuro": 8700234
+    "claro": 16370628,
+    "escuro": 8909808
    },
    "tiles": {
     "claro": 4096,
     "escuro": 4096
    },
-   "tempo_cpu_s": 3085.2
+   "tempo_cpu_s": 2869.5
   },
   {
    "z": 7,
@@ -120,14 +120,14 @@
    "tiles_por_lado": 128,
    "px_por_lado": 32768,
    "bytes": {
-    "claro": 39794806,
-    "escuro": 22678330
+    "claro": 38827526,
+    "escuro": 21986004
    },
    "tiles": {
     "claro": 16384,
     "escuro": 16384
    },
-   "tempo_cpu_s": 6515.2
+   "tempo_cpu_s": 14714.8
   }
  ],
  "estilos": [
@@ -154,5 +154,5 @@
   "wrp": "exportação do servidor dedicado (worlds_sakhal.ebo)",
   "wrp_versao": null
  },
- "gerado_em": "2026-11-27T19:50:18"
+ "gerado_em": "2026-11-27T21:57:09"
 }
