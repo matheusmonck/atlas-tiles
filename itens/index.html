@@ -44,10 +44,8 @@
   let figs = [];
   const sections = [];
   document.getElementById('light').addEventListener('change', (e) => document.body.classList.toggle('light', e.target.checked));
-  Promise.all([
-    fetch('manifest.json', { cache: 'no-cache' }).then((r) => r.json()),
-    fetch('categorias.json', { cache: 'no-cache' }).then((r) => r.json()).catch(() => null),
-  ]).then(([m, cats]) => {
+  fetch('manifest.json', { cache: 'no-cache' }).then((r) => r.json()).then((m) => {
+    const cats = m.categoria ? { ordem: m.grupos || [], classes: m.categoria } : null;
     const groups = new Map();
     const order = cats ? cats.ordem.slice() : [];
     for (const name of m.classes) {
