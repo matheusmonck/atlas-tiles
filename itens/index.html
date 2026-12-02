@@ -12,8 +12,14 @@
   h1 { font-size: 16px; margin: 0; }
   input { flex: 1; min-width: 180px; padding: 8px 10px; border-radius: 6px; border: 1px solid #444; background: var(--card); color: var(--text); font-size: 14px; }
   #count { color: var(--muted); }
+  nav { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 16px 0; }
+  nav a { color: var(--text); background: var(--card); padding: 4px 10px; border-radius: 999px; text-decoration: none; font-size: 12px; }
+  nav a:hover { color: var(--accent); }
   label { color: var(--muted); display: flex; gap: 6px; align-items: center; }
-  main { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; padding: 16px; }
+  section { scroll-margin-top: 64px; }
+  section h2 { font-size: 15px; margin: 18px 16px 0; color: var(--accent); }
+  section h2 small { color: var(--muted); font-weight: normal; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; padding: 16px; }
   figure { margin: 0; background: var(--card); border-radius: 8px; padding: 8px; text-align: center; }
   body.light figure { background: #f2f2f2; }
   body.light figure figcaption { color: #333; }
@@ -29,27 +35,58 @@
   <label><input id="light" type="checkbox"> fundo claro</label>
   <span id="count"></span>
 </header>
+<nav id="nav"></nav>
 <main id="grid"></main>
 <script>
   const grid = document.getElementById('grid');
   const q = document.getElementById('q');
   const count = document.getElementById('count');
   let figs = [];
+  const sections = [];
   document.getElementById('light').addEventListener('change', (e) => document.body.classList.toggle('light', e.target.checked));
-  fetch('manifest.json', { cache: 'no-cache' }).then((r) => r.json()).then((m) => {
-    const frag = document.createDocumentFragment();
+  Promise.all([
+    fetch('manifest.json', { cache: 'no-cache' }).then((r) => r.json()),
+    fetch('categorias.json', { cache: 'no-cache' }).then((r) => r.json()).catch(() => null),
+  ]).then(([m, cats]) => {
+    const groups = new Map();
+    const order = cats ? cats.ordem.slice() : [];
     for (const name of m.classes) {
-      const f = document.createElement('figure');
-      f.dataset.name = name.toLowerCase();
-      f.innerHTML = '<img loading="lazy" alt=""><figcaption title="Copiar o nome"></figcaption>';
-      f.querySelector('img').src = encodeURIComponent(name) + '.webp';
-      const cap = f.querySelector('figcaption');
-      cap.textContent = name;
-      cap.addEventListener('click', () => navigator.clipboard && navigator.clipboard.writeText(name));
-      frag.appendChild(f);
-      figs.push(f);
+      const cat = (cats && cats.classes[name]) || 'Outros';
+      if (!order.includes(cat)) order.push(cat);
+      if (!groups.has(cat)) groups.set(cat, []);
+      groups.get(cat).push(name);
     }
-    grid.appendChild(frag);
+    const nav = document.getElementById('nav');
+    order.forEach((cat, i) => {
+      const names = groups.get(cat);
+      if (!names) return;
+      const sec = document.createElement('section');
+      sec.id = 'c' + i;
+      const h = document.createElement('h2');
+      h.innerHTML = '<span></span> <small></small>';
+      h.firstChild.textContent = cat;
+      sec.appendChild(h);
+      const g = document.createElement('div');
+      g.className = 'grid';
+      for (const name of names) {
+        const f = document.createElement('figure');
+        f.dataset.name = name.toLowerCase();
+        f.innerHTML = '<img loading="lazy" alt=""><figcaption title="Copiar o nome"></figcaption>';
+        f.querySelector('img').src = encodeURIComponent(name) + '.webp';
+        const cap = f.querySelector('figcaption');
+        cap.textContent = name;
+        cap.addEventListener('click', () => navigator.clipboard && navigator.clipboard.writeText(name));
+        g.appendChild(f);
+        figs.push(f);
+      }
+      sec.appendChild(g);
+      grid.appendChild(sec);
+      sections.push({ sec, figs: Array.from(g.children), small: h.querySelector('small') });
+      const a = document.createElement('a');
+      a.href = '#c' + i;
+      a.textContent = cat + ' (' + names.length + ')';
+      nav.appendChild(a);
+    });
     filter();
   });
   function filter() {
@@ -59,6 +96,11 @@
       const show = !t || f.dataset.name.includes(t);
       f.hidden = !show;
       if (show) n++;
+    }
+    for (const s of sections) {
+      const v = s.figs.filter((f) => !f.hidden).length;
+      s.sec.hidden = v === 0;
+      s.small.textContent = '(' + v + ')';
     }
     count.textContent = n + ' de ' + figs.length;
   }
